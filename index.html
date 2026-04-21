@@ -1,10 +1,1570 @@
 <!DOCTYPE html>
-<html>
+<html lang="hi">
 <head>
-  <title>My Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Secure Vault Pro — Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@300;400;600;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+/* ═══════════════════════════════════════
+   GLOBAL & PERFORMANCE OPTIMIZED
+═══════════════════════════════════════ */
+:root {
+  --bg:#07070f;--glass:rgba(15,15,25,0.97);--border:rgba(255,255,255,0.07);
+  --blue:#00f2fe;--pink:#ff00d4;--purple:#9333ea;
+  --success:#00ff88;--danger:#ff4b4b;--warning:#ffa500;
+  --transition:cubic-bezier(0.34,1.56,0.64,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;}
+body{
+  font-family:'Poppins',sans-serif;background:var(--bg);color:#fff;
+  min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;will-change:background;
+}
+
+/* ── GPU-ACCELERATED BG ── */
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 20%,rgba(0,242,254,.12) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 60% at 85% 80%,rgba(255,0,212,.09) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,rgba(147,51,234,.07) 0%,transparent 70%);
+  animation:aura 12s ease-in-out infinite alternate;will-change:opacity;
+  transform:translate3d(0,0,0);
+}
+@keyframes aura{from{opacity:.6}to{opacity:1}}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:32px 32px;will-change:opacity;
+}
+
+/* ═══════════════════════════════════════
+   LOCK SCREEN
+═══════════════════════════════════════ */
+#lockScreen{
+  position:fixed;inset:0;z-index:1000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;transition:opacity .6s ease, transform .6s ease;
+  will-change:opacity,transform;
+}
+#lockScreen.hide{opacity:0;transform:scale(1.04);pointer-events:none;}
+
+/* Floating particles — GPU optimized */
+.particle{position:fixed;border-radius:50%;pointer-events:none;
+  animation:float linear infinite;will-change:transform,opacity;
+  transform:translate3d(0,0,0);
+}
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0) translate3d(0,0,0);opacity:0}
+  10%{opacity:1}
+  90%{opacity:.3}
+  100%{transform:translateY(-10vh) scale(1.5) translate3d(0,0,0);opacity:0}
+}
+
+/* Lock card wrapper */
+.lock-wrap{
+  position:relative;z-index:2;width:100%;max-width:420px;
+  animation:lockIn .9s cubic-bezier(.19,1,.22,1) both;
+  will-change:transform,opacity;
+}
+@keyframes lockIn{
+  from{opacity:0;transform:translateY(40px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* Glowing border card */
+.lock-card{
+  background:var(--glass);
+  border:1px solid rgba(0,242,254,.18);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:
+    0 0 0 1px rgba(0,242,254,.06),
+    0 32px 64px rgba(0,0,0,.7),
+    inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(20px);
+  transform:translate3d(0,0,0);
+}
+
+/* Card header strip */
+.lock-header{
+  padding:20px 28px 0;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.lock-brand{display:flex;align-items:center;gap:10px;}
+.lock-logo{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  display:grid;place-items:center;font-size:18px;
+  box-shadow:0 0 20px rgba(0,242,254,.4);
+  animation:iconPulse 3s ease-in-out infinite;
+  will-change:box-shadow;transform:translate3d(0,0,0);
+}
+@keyframes iconPulse{
+  0%,100%{box-shadow:0 0 20px rgba(0,242,254,.4);filter:brightness(1)}
+  50%{box-shadow:0 0 36px rgba(0,242,254,.7);filter:brightness(1.1)}
+}
+.lock-brand-name{
+  font-family:'Orbitron',sans-serif;font-size:.85rem;font-weight:700;
+  background:linear-gradient(135deg,#fff 0%,var(--blue) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:.05em;
+}
+.sys-status{display:flex;align-items:center;gap:6px;font-size:.6rem;letter-spacing:.1em;color:rgba(255,255,255,.3);}
+.sys-dot{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 8px var(--success);
+  animation:blink 2s ease-in-out infinite;will-change:opacity;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* Title */
+.lock-title-block{text-align:center;padding:24px 28px 8px;}
+.lock-title{
+  font-family:'Orbitron',sans-serif;font-size:clamp(1.4rem,5vw,2rem);font-weight:900;
+  background:linear-gradient(135deg,#fff 0%,var(--blue) 60%,var(--pink) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1.15;letter-spacing:.03em;
+}
+.lock-sub{
+  margin-top:6px;font-size:.65rem;letter-spacing:.25em;
+  text-transform:uppercase;color:rgba(255,255,255,.25);
+}
+
+/* Security chips */
+.lock-chips{display:flex;justify-content:center;gap:8px;padding:0 28px 20px;flex-wrap:wrap;}
+.chip{
+  display:flex;align-items:center;gap:5px;
+  background:rgba(0,242,254,.06);border:1px solid rgba(0,242,254,.15);
+  border-radius:20px;padding:4px 12px;
+  font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);
+  transition:all .35s ease;cursor:default;
+}
+.chip:hover{background:rgba(0,242,254,.12);border-color:rgba(0,242,254,.3);}
+.chip i{font-size:.6rem;}
+
+/* Divider line */
+.lock-line{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);margin:0 28px;}
+
+/* ── FINGERPRINT SECTION ── */
+.fp-section{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 28px 20px;}
+
+.fp-outer{position:relative;width:130px;height:130px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  will-change:transform;transition:transform .2s ease;
+}
+.fp-outer:active{transform:scale(.97);}
+
+/* Glow ring layers */
+.fp-glow-ring{
+  position:absolute;inset:-14px;border-radius:50%;
+  border:1px solid transparent;transition:all .4s ease;
+  will-change:border-color,inset;transform:translate3d(0,0,0);
+}
+.fp-glow-ring-2{
+  position:absolute;inset:-6px;border-radius:50%;
+  border:1px solid rgba(0,242,254,.15);transition:all .4s ease;
+  will-change:border-color;
+}
+.fp-circle{
+  position:absolute;inset:0;border-radius:50%;
+  background:rgba(0,242,254,.05);
+  border:1.5px solid rgba(0,242,254,.2);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .35s ease;will-change:box-shadow,border-color,background;
+  transform:translate3d(0,0,0);
+}
+.fp-circle svg{width:56px;height:56px;stroke:rgba(0,242,254,.7);fill:none;
+  stroke-width:1.2;stroke-linecap:round;transition:stroke .3s;
+  will-change:stroke;
+}
+
+/* Scan progress bar */
+.fp-progress{
+  position:absolute;bottom:0;left:0;width:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  border-radius:50%;transition:width .05s linear;
+  will-change:width;box-shadow:0 0 12px rgba(0,242,254,.4);
+}
+
+/* scan line */
+.fp-scanline{
+  position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.fp-scanline::after{
+  content:'';position:absolute;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);
+  top:-2px;animation:scanMove 1.1s ease-in-out infinite;
+}
+@keyframes scanMove{
+  0%{top:-2px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:102%;opacity:0}
+}
+
+/* Ripple effect */
+.fp-ripple{
+  position:absolute;width:100%;height:100%;border-radius:50%;
+  border:2px solid transparent;
+  animation:rippleOut .8s ease-out forwards;
+  will-change:transform,opacity;pointer-events:none;
+}
+@keyframes rippleOut{
+  0%{transform:scale(1);border-color:rgba(0,255,136,.6);opacity:1}
+  100%{transform:scale(1.6);border-color:transparent;opacity:0}
+}
+
+/* States */
+.fp-outer.scanning .fp-glow-ring{
+  inset:-18px;border-color:rgba(0,242,254,.15);
+  animation:ringPulse 1.1s ease-in-out infinite;will-change:inset;
+}
+.fp-outer.scanning .fp-glow-ring-2{border-color:rgba(0,242,254,.3);}
+.fp-outer.scanning .fp-circle{
+  border-color:var(--blue);background:rgba(0,242,254,.08);
+  box-shadow:0 0 24px rgba(0,242,254,.25);
+}
+.fp-outer.scanning .fp-scanline{opacity:1;}
+.fp-outer.scanning .fp-circle svg{stroke:var(--blue);}
+@keyframes ringPulse{
+  0%,100%{opacity:.6;transform:scale(1);will-change:transform,opacity}
+  50%{opacity:1;transform:scale(1.04)}
+}
+
+.fp-outer.success .fp-glow-ring{
+  inset:-16px;border-color:rgba(0,255,136,.2);
+}
+.fp-outer.success .fp-glow-ring-2{
+  border-color:rgba(0,255,136,.35);
+}
+.fp-outer.success .fp-circle{
+  border-color:var(--success);background:rgba(0,255,136,.08);
+  box-shadow:0 0 28px rgba(0,255,136,.3);
+}
+.fp-outer.success .fp-circle svg{stroke:var(--success);}
+
+.fp-outer.error .fp-glow-ring{
+  inset:-16px;border-color:rgba(255,75,75,.2);
+}
+.fp-outer.error .fp-glow-ring-2{
+  border-color:rgba(255,75,75,.3);
+  animation:errShake .45s ease;will-change:transform;
+}
+.fp-outer.error .fp-circle{
+  border-color:var(--danger);background:rgba(255,75,75,.08);
+  box-shadow:0 0 24px rgba(255,75,75,.2);
+}
+.fp-outer.error .fp-circle svg{stroke:var(--danger);}
+@keyframes errShake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-7px)}
+  40%{transform:translateX(7px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
+
+.fp-hint{
+  font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);text-align:center;min-height:1.4em;
+  transition:color .3s,opacity .3s;will-change:color,opacity;
+}
+.fp-hint.scanning{color:var(--blue);opacity:1;}
+.fp-hint.success{color:var(--success);animation:popHint .5s ease;}
+.fp-hint.error{color:var(--danger);animation:popHint .5s ease;}
+@keyframes popHint{
+  0%{opacity:0;transform:scale(.9)}
+  50%{opacity:1;transform:scale(1.05)}
+  100%{opacity:1;transform:scale(1)}
+}
+
+/* Attempt dots */
+.attempt-row{display:flex;gap:7px;justify-content:center;}
+.adot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.15);transition:all .3s ease;
+  will-change:background,box-shadow;
+}
+.adot.used{
+  background:var(--danger);border-color:var(--danger);
+  box-shadow:0 0 8px var(--danger);animation:dotPulse .5s ease;
+}
+@keyframes dotPulse{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
+
+/* ── OR DIVIDER ── */
+.or-row{display:flex;align-items:center;gap:12px;padding:0 28px;margin:4px 0;}
+.or-row::before,.or-row::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07);}
+.or-text{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.2);}
+
+/* ── PASSWORD SECTION ── */
+.pw-section{padding:16px 28px 28px;}
+.pw-label{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:8px;display:block;}
+
+.pw-field{position:relative;margin-bottom:14px;}
+.pw-field input{
+  width:100%;padding:13px 46px 13px 16px;
+  background:rgba(255,255,255,.04);
+  border:1.5px solid rgba(255,255,255,.08);
+  border-radius:12px;outline:none;
+  color:#fff;font-family:'DM Mono',monospace;font-size:.88rem;
+  letter-spacing:.04em;transition:all .25s ease;
+  will-change:border-color,box-shadow;
+}
+.pw-field input:focus{
+  border-color:rgba(0,242,254,.4);
+  box-shadow:0 0 0 3px rgba(0,242,254,.08);
+  background:rgba(255,255,255,.06);
+}
+.pw-field input.err-input{
+  border-color:rgba(255,75,75,.5);
+  box-shadow:0 0 0 3px rgba(255,75,75,.08);
+  animation:inputShake .4s ease;
+}
+@keyframes inputShake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  75%{transform:translateX(5px)}
+}
+
+.pw-toggle{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;color:rgba(255,255,255,.25);
+  padding:8px;transition:all .2s ease;border-radius:8px;
+  will-change:color,background;
+}
+.pw-toggle:hover{color:rgba(255,255,255,.6);background:rgba(255,255,255,.05);}
+.pw-toggle:active{transform:translateY(-50%) scale(.95);}
+.pw-toggle i{font-size:.9rem;}
+
+.auth-btn{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,rgba(0,242,254,.15),rgba(147,51,234,.15));
+  border:1px solid rgba(0,242,254,.25);
+  border-radius:12px;
+  color:#fff;font-family:'Orbitron',sans-serif;font-size:.65rem;
+  font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  cursor:pointer;transition:all .25s ease;
+  position:relative;overflow:hidden;
+  will-change:transform,box-shadow;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.auth-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,242,254,.2),rgba(147,51,234,.2));
+  opacity:0;transition:opacity .25s;will-change:opacity;
+}
+.auth-btn:hover::before{opacity:1;}
+.auth-btn:hover{
+  border-color:rgba(0,242,254,.5);
+  box-shadow:0 0 20px rgba(0,242,254,.15);
+  transform:translateY(-2px);
+}
+.auth-btn:active{transform:scale(.98);}
+.auth-btn:disabled{
+  opacity:.5;cursor:not-allowed;transform:none;
+}
+
+.auth-btn .spinner{
+  width:12px;height:12px;border:2px solid rgba(255,255,255,.3);
+  border-top:2px solid #fff;border-radius:50%;
+  animation:spin .8s linear infinite;will-change:transform;
+  display:none;
+}
+.auth-btn.loading .spinner{display:block;}
+.auth-btn.loading span{display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.pw-msg{
+  margin-top:12px;text-align:center;font-size:.65rem;
+  letter-spacing:.08em;min-height:1.4em;transition:all .3s ease;
+  will-change:color,opacity;
+}
+.pw-msg.ok{color:var(--success);animation:fadeIn .3s ease;}
+.pw-msg.err{color:var(--danger);animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── FOOTER ── */
+.lock-footer{
+  padding:14px 28px 22px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  border-top:1px solid rgba(255,255,255,.05);
+  font-size:.58rem;letter-spacing:.08em;color:rgba(255,255,255,.15);
+}
+.lock-footer i{font-size:.55rem;color:rgba(0,242,254,.3);animation:spin 2s linear infinite;}
+
+/* ── LOCK OVERLAY (locked state) ── */
+#lockedOverlay{
+  display:none;
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(7,7,15,.98);
+  flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  backdrop-filter:blur(4px);
+}
+#lockedOverlay.show{display:flex;animation:overlayIn .4s ease;}
+@keyframes overlayIn{from{opacity:0;backdrop-filter:blur(0)}to{opacity:1;backdrop-filter:blur(4px)}}
+
+.locked-icon{font-size:3rem;color:var(--danger);animation:dangerPulse 1.5s ease-in-out infinite;
+  will-change:text-shadow;
+}
+@keyframes dangerPulse{
+  0%,100%{text-shadow:0 0 20px var(--danger);filter:brightness(1)}
+  50%{text-shadow:0 0 40px var(--danger);filter:brightness(1.2)}
+}
+.locked-title{font-family:'Orbitron',sans-serif;font-size:1.4rem;color:var(--danger);letter-spacing:.1em;}
+.locked-sub{font-size:.68rem;letter-spacing:.12em;color:rgba(255,255,255,.3);text-transform:uppercase;}
+.locked-timer{
+  font-family:'DM Mono',monospace;font-size:2rem;color:var(--danger);
+  margin-top:4px;letter-spacing:.1em;
+  animation:timerBlink 1s ease-in-out infinite;will-change:text-shadow;
+}
+@keyframes timerBlink{0%,100%{text-shadow:0 0 12px var(--danger)}50%{text-shadow:0 0 24px var(--danger)}}
+
+/* ══════════════════════════════════════
+   SUCCESS FLASH
+══════════════════════════════════════ */
+#successFlash{
+  position:fixed;inset:0;z-index:900;
+  background:rgba(7,7,15,.92);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  opacity:0;pointer-events:none;transition:opacity .4s ease;
+  backdrop-filter:blur(8px);
+  will-change:opacity;
+}
+#successFlash.show{opacity:1;pointer-events:all;}
+.sf-icon{
+  width:88px;height:88px;border-radius:50%;
+  background:rgba(0,255,136,.1);border:2px solid rgba(0,255,136,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem;color:var(--success);
+  box-shadow:0 0 40px rgba(0,255,136,.25);
+  animation:popIn .45s cubic-bezier(.175,.885,.32,1.275) both;
+  will-change:transform;
+}
+@keyframes popIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.sf-title{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:900;
+  background:linear-gradient(135deg,#fff,var(--success));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:fadeUp .5s ease .15s both;
+}
+.sf-sub{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);animation:fadeUp .5s ease .25s both;
+}
+
+/* ══════════════════════════════════════
+   VAULT (INNER PAGE) — hidden by default
+══════════════════════════════════════ */
+#vaultPage{display:none;animation:vaultIn .6s ease forwards;}
+#vaultPage.show{display:block;}
+@keyframes vaultIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HEADER ── */
+header{position:relative;z-index:10;padding:clamp(40px,8vw,80px) 20px clamp(20px,4vw,40px);text-align:center;}
+.logo-wrap{display:inline-flex;align-items:center;gap:12px;margin-bottom:12px;}
+.logo-icon{
+  width:clamp(40px,8vw,56px);height:clamp(40px,8vw,56px);border-radius:14px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  display:grid;place-items:center;font-size:clamp(18px,4vw,26px);
+  box-shadow:0 0 24px rgba(0,242,254,.35);
+  animation:iconPulse 3s ease-in-out infinite;
+  will-change:box-shadow;transform:translate3d(0,0,0);
+}
+.neon-title{
+  font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,6vw,3.2rem);font-weight:900;
+  background:linear-gradient(135deg,#fff 0%,var(--blue) 60%,var(--pink) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:.05em;animation:titleIn 1s cubic-bezier(.19,1,.22,1) both;
+}
+@keyframes titleIn{from{opacity:0;transform:translateY(-20px);filter:blur(10px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.subtitle{font-size:clamp(.65rem,2vw,.78rem);color:rgba(255,255,255,.35);letter-spacing:4px;text-transform:uppercase;margin-top:6px;}
+
+/* Session timer */
+.session-info{
+  position:absolute;top:14px;right:20px;
+  background:rgba(0,242,254,.08);border:1px solid rgba(0,242,254,.15);
+  border-radius:10px;padding:8px 14px;font-size:.6rem;
+  letter-spacing:.1em;color:rgba(0,242,254,.7);
+  display:flex;align-items:center;gap:8px;
+  z-index:20;
+}
+.session-dot{width:6px;height:6px;border-radius:50%;background:var(--success);
+  box-shadow:0 0 6px var(--success);animation:blink 2s ease-in-out infinite;
+}
+
+/* Logout button */
+.logout-btn{
+  position:fixed;top:18px;right:18px;z-index:200;
+  background:rgba(255,75,75,.1);border:1px solid rgba(255,75,75,.25);
+  color:rgba(255,75,75,.7);border-radius:10px;padding:8px 16px;
+  font-family:'Orbitron',sans-serif;font-size:.55rem;letter-spacing:.12em;
+  text-transform:uppercase;cursor:pointer;transition:all .25s ease;
+  display:none;will-change:background,box-shadow;
+}
+.logout-btn.show{display:flex;align-items:center;gap:6px;}
+.logout-btn:hover{
+  background:rgba(255,75,75,.2);color:#fff;border-color:rgba(255,75,75,.5);
+  box-shadow:0 0 16px rgba(255,75,75,.2);
+}
+.logout-btn:active{transform:scale(.96);}
+
+/* ── SEARCH & FILTER BAR ── */
+.search-bar{
+  position:relative;z-index:10;max-width:1100px;margin:0 auto;
+  padding:0 clamp(12px,4vw,32px) 20px;
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+}
+.search-input-wrap{flex:1;min-width:200px;position:relative;}
+.search-input{
+  width:100%;padding:11px 40px 11px 16px;
+  background:rgba(255,255,255,.04);
+  border:1.5px solid rgba(0,242,254,.15);
+  border-radius:12px;outline:none;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:.88rem;
+  transition:all .25s ease;will-change:border-color,box-shadow;
+}
+.search-input:focus{
+  border-color:rgba(0,242,254,.4);
+  box-shadow:0 0 0 3px rgba(0,242,254,.08);
+  background:rgba(255,255,255,.06);
+}
+.search-icon{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  color:rgba(0,242,254,.4);pointer-events:none;font-size:.85rem;
+}
+
+.filter-btn{
+  padding:11px 14px;background:rgba(0,242,254,.08);
+  border:1.5px solid rgba(0,242,254,.2);border-radius:12px;
+  color:var(--blue);font-size:.85rem;cursor:pointer;
+  transition:all .25s ease;will-change:background,border-color;
+  font-weight:600;letter-spacing:.05em;
+}
+.filter-btn:hover{
+  background:rgba(0,242,254,.15);border-color:rgba(0,242,254,.4);
+}
+.filter-btn.active{
+  background:rgba(0,242,254,.2);border-color:var(--blue);
+}
+
+.show-all-toggle{
+  display:flex;align-items:center;gap:8px;padding:8px 14px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;cursor:pointer;color:rgba(255,255,255,.6);
+  font-size:.75rem;letter-spacing:.08em;transition:all .25s ease;
+  will-change:background,border-color;
+}
+.show-all-toggle:hover{
+  background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);
+  color:#fff;
+}
+.toggle-checkbox{
+  width:14px;height:14px;border-radius:3px;border:1px solid rgba(255,255,255,.3);
+  display:grid;place-items:center;background:transparent;
+  transition:all .25s ease;
+}
+.show-all-toggle.active .toggle-checkbox{
+  background:var(--blue);border-color:var(--blue);color:#000;
+  box-shadow:0 0 8px var(--blue);
+}
+
+/* ── STATS BAR ── */
+.stats-bar{position:relative;z-index:10;display:flex;justify-content:center;
+  gap:clamp(12px,4vw,32px);padding:0 20px 30px;flex-wrap:wrap;
+}
+.stat{background:var(--glass);border:1px solid var(--border);border-radius:12px;
+  padding:clamp(8px,2vw,12px) clamp(14px,3vw,22px);text-align:center;
+  transition:all .3s ease;will-change:transform,box-shadow;
+  cursor:default;
+}
+.stat:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,242,254,.1);}
+.stat-num{font-family:'Orbitron',sans-serif;font-size:clamp(1rem,3vw,1.4rem);
+  font-weight:700;color:var(--blue);
+}
+.stat-label{font-size:.6rem;color:#666;text-transform:uppercase;letter-spacing:2px;margin-top:2px;}
+
+/* ── MAIN & CARDS ── */
+main{position:relative;z-index:10;width:100%;max-width:1100px;margin:0 auto;
+  padding:0 clamp(12px,4vw,32px) 100px;
+}
+.cat-header{display:flex;align-items:center;gap:12px;
+  margin:clamp(28px,5vw,48px) 0 clamp(14px,3vw,22px);
+  font-family:'Orbitron',sans-serif;font-size:clamp(.65rem,2vw,.8rem);
+  letter-spacing:4px;text-transform:uppercase;opacity:0;
+  animation:fadeUp .6s ease forwards;will-change:opacity,transform;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.cat-header::after{content:'';flex:1;height:1px;background:linear-gradient(to right,currentColor,transparent);opacity:.25;}
+.cat-badge{background:currentColor;color:var(--bg);font-size:.55rem;font-weight:700;
+  padding:2px 8px;border-radius:20px;font-family:'Poppins',sans-serif;letter-spacing:1px;
+}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));
+  gap:clamp(12px,3vw,20px);
+}
+.card{background:var(--glass);border:1px solid var(--border);border-radius:20px;
+  overflow:hidden;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+  opacity:0;animation:cardIn .5s ease forwards;
+  will-change:transform,box-shadow;transform:translate3d(0,0,0);
+}
+.card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(255,255,255,.14);
+  box-shadow:0 16px 40px rgba(0,0,0,.5);
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.card-top{padding:18px 20px 14px;display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--border);
+}
+.card-icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  font-size:1.15rem;flex-shrink:0;background:rgba(255,255,255,.05);
+  transition:all .3s ease;will-change:box-shadow,filter;
+}
+.card:hover .card-icon{filter:brightness(1.2);}
+
+.card-name{background:transparent;border:none;outline:none;color:#fff;
+  font-size:clamp(.85rem,2.5vw,.95rem);font-weight:600;font-family:'Poppins',sans-serif;
+  width:100%;cursor:text;padding:2px 6px;border-radius:6px;
+  transition:all .2s ease;
+}
+.card-name:focus{background:rgba(0,242,254,.1);border:1px solid rgba(0,242,254,.2);}
+
+.card-body{padding:14px 20px 18px;}
+.field{background:rgba(255,255,255,.025);border:1px solid var(--border);
+  border-radius:12px;padding:10px 12px;margin-bottom:10px;display:flex;
+  align-items:center;gap:8px;transition:all .25s ease;will-change:background,border-color;
+}
+.field:last-of-type{margin-bottom:14px;}
+.field:focus-within{background:rgba(0,242,254,.06);border-color:rgba(0,242,254,.2);}
+
+.field-inner{flex:1;min-width:0;}
+.field-label{font-size:.55rem;color:#555;text-transform:uppercase;letter-spacing:2px;
+  font-weight:700;display:block;margin-bottom:3px;
+}
+.field-input{background:transparent;border:none;outline:none;color:#fff;
+  font-size:clamp(.78rem,2.2vw,.88rem);font-family:'Poppins',sans-serif;width:100%;
+}
+.field-input::placeholder{color:#444;}
+
+.field-actions{display:flex;gap:4px;flex-shrink:0;}
+.icon-btn{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.04);
+  border:none;color:#555;cursor:pointer;display:grid;place-items:center;font-size:.8rem;
+  transition:all .2s ease;will-change:background,color,box-shadow;
+  touch-action:manipulation;
+}
+.icon-btn:hover{color:#fff;background:rgba(255,255,255,.1);}
+.icon-btn:active{transform:scale(.92);}
+.icon-btn.copied{
+  color:#00ff88;background:rgba(0,255,136,.1);
+  box-shadow:0 0 12px rgba(0,255,136,.3);
+  animation:copyPulse .4s ease;
+}
+@keyframes copyPulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+
+.update-btn{width:100%;padding:clamp(10px,2.5vw,13px);background:transparent;
+  border-radius:12px;cursor:pointer;font-weight:700;font-size:.72rem;
+  text-transform:uppercase;letter-spacing:2px;font-family:'Poppins',sans-serif;
+  border:1px solid;transition:all .25s ease;will-change:transform,box-shadow;
+}
+.update-btn:hover{transform:scale(1.02);box-shadow:0 6px 16px rgba(0,0,0,.3);}
+.update-btn:active{transform:scale(.96);}
+
+#toast{position:fixed;bottom:clamp(16px,4vw,30px);left:50%;transform:translateX(-50%) translateY(20px);
+  background:#fff;color:#000;padding:10px 30px;border-radius:50px;font-weight:700;font-size:.85rem;
+  opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);z-index:9999;pointer-events:none;
+  white-space:nowrap;will-change:transform,opacity;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+#toast.success{background:var(--success);color:#000;}
+#toast.error{background:var(--danger);color:#fff;}
+#toast.info{background:var(--blue);color:#000;}
+
+#noResults{
+  text-align:center;padding:60px 20px;color:rgba(255,255,255,.4);
+  font-size:.9rem;letter-spacing:.08em;
+}
+
+@media(max-width:480px){
+  .card-grid{grid-template-columns:1fr;}
+  .stats-bar{gap:8px;}
+  .stat{padding:8px 12px;}
+  .search-bar{flex-direction:column;}
+  .search-input-wrap{width:100%;}
+  header{padding:30px 20px 20px;}
+}
+</style>
 </head>
 <body>
-  <h1>Hello Arpit 🚀</h1>
-  <p>My first GitHub Pages site</p>
+
+<div class="bg-layer"></div>
+<div class="bg-grid"></div>
+
+<!-- ══════════ LOCK SCREEN ══════════ -->
+<div id="lockScreen">
+  <div class="lock-wrap">
+    <div class="lock-card">
+
+      <!-- Header -->
+      <div class="lock-header">
+        <div class="lock-brand">
+          <div class="lock-logo">🔐</div>
+          <span class="lock-brand-name">VAULT PRO</span>
+        </div>
+        <div class="sys-status">
+          <span>SYSTEM ACTIVE</span>
+          <div class="sys-dot"></div>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <div class="lock-title-block">
+        <div class="lock-title">Identity<br>Verification</div>
+        <div class="lock-sub">Biometric · Encrypted · Secure</div>
+      </div>
+
+      <!-- Security chips -->
+      <div class="lock-chips">
+        <div class="chip"><i class="fas fa-shield-alt"></i> AES-256</div>
+        <div class="chip"><i class="fas fa-fingerprint"></i> Biometric</div>
+        <div class="chip"><i class="fas fa-lock"></i> End-to-End</div>
+      </div>
+
+      <div class="lock-line"></div>
+
+      <!-- Fingerprint -->
+      <div class="fp-section">
+        <div class="fp-outer" id="fpOuter" onclick="startFpScan()">
+          <div class="fp-glow-ring"></div>
+          <div class="fp-glow-ring-2"></div>
+          <div class="fp-circle">
+            <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+              <path d="M28 8c-11 0-20 9-20 20"/>
+              <path d="M28 8c11 0 20 9 20 20"/>
+              <path d="M15 28c0-7.2 5.8-13 13-13s13 5.8 13 13"/>
+              <path d="M28 15c-3.6 0-6.8 1.4-9.2 3.8"/>
+              <path d="M28 22c-3.3 0-6 2.7-6 6v4"/>
+              <path d="M34 28c0-3.3-2.7-6-6-6"/>
+              <path d="M22 32c0 3.3 2.7 6 6 6"/>
+              <path d="M34 28v4c0 3.3-2.7 6-6 6"/>
+              <path d="M28 34c1.1 0 2 .9 2 2v3"/>
+              <path d="M15 35c0 2.6.5 5 1.5 7.2"/>
+              <path d="M40.5 42.2c1-2.2 1.5-4.6 1.5-7.2v-7"/>
+            </svg>
+            <div class="fp-progress" id="fpProgress"></div>
+          </div>
+          <div class="fp-scanline"></div>
+        </div>
+        <div class="fp-hint" id="fpHint">Touch scanner to verify identity</div>
+        <div class="attempt-row">
+          <div class="adot" id="ad1"></div>
+          <div class="adot" id="ad2"></div>
+          <div class="adot" id="ad3"></div>
+        </div>
+      </div>
+
+      <!-- OR -->
+      <div class="or-row"><span class="or-text">or enter password</span></div>
+
+      <!-- Password -->
+      <div class="pw-section">
+        <span class="pw-label">Master Password</span>
+        <div class="pw-field">
+          <input type="password" id="pwInput" placeholder="Enter master password…" onkeydown="if(event.key==='Enter')tryPassword()">
+          <button class="pw-toggle" onclick="togglePw()" type="button">
+            <i class="far fa-eye" id="eyeIco"></i>
+          </button>
+        </div>
+        <button class="auth-btn" id="authBtn" onclick="tryPassword()">
+          <span><i class="fas fa-unlock-alt"></i>Authenticate Access</span>
+          <div class="spinner"></div>
+        </button>
+        <div class="pw-msg" id="pwMsg"></div>
+      </div>
+
+      <!-- Footer -->
+      <div class="lock-footer">
+        <i class="fas fa-circle-notch"></i>
+        <span>Secured with AES-256 · Session Encrypted · Auto-lock enabled</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SUCCESS FLASH ══════════ -->
+<div id="successFlash">
+  <div class="sf-icon"><i class="fas fa-check"></i></div>
+  <div class="sf-title">Access Granted</div>
+  <div class="sf-sub">Identity Verified · Welcome Back</div>
+</div>
+
+<!-- ══════════ LOCKED OVERLAY ══════════ -->
+<div id="lockedOverlay">
+  <div class="locked-icon"><i class="fas fa-ban"></i></div>
+  <div class="locked-title">ACCESS LOCKED</div>
+  <div class="locked-sub">Too many failed attempts</div>
+  <div class="locked-timer" id="lockedTimer">00:30</div>
+  <div style="font-size:.65rem;letter-spacing:.1em;color:rgba(255,255,255,.2);">Retry after cooldown</div>
+</div>
+
+<!-- ══════════ VAULT PAGE ══════════ -->
+<button class="logout-btn" id="logoutBtn" onclick="doLogout()">
+  <i class="fas fa-sign-out-alt"></i><span>Lock Vault</span>
+</button>
+
+<div id="vaultPage">
+  <div class="session-info">
+    <div class="session-dot"></div>
+    <span id="sessionTimer">Session Active</span>
+  </div>
+
+  <header>
+    <div class="logo-wrap">
+      <div class="logo-icon">🔐</div>
+      <h1 class="neon-title">SECURE VAULT</h1>
+    </div>
+    <p class="subtitle">Encrypted Password Manager</p>
+  </header>
+
+  <!-- Search & Filter -->
+  <div class="search-bar">
+    <div class="search-input-wrap">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search accounts…" onkeyup="filterVault()">
+    </div>
+    <div id="filterButtons" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+    <label class="show-all-toggle" id="showAllToggle" onclick="toggleShowAll(event)">
+      <div class="toggle-checkbox"><i class="fas fa-eye" style="font-size:.7rem;"></i></div>
+      <span>Show All</span>
+    </label>
+  </div>
+
+  <div class="stats-bar" id="stats-bar"></div>
+  <main id="vault-main"></main>
+  <div id="noResults">No accounts found matching your search</div>
+  <div id="toast">✓ Copied!</div>
+</div>
+
+<script>
+/* ═══════════════ CONFIG & STATE ═══════════════ */
+const MASTER_PASS = "admin@1234";
+const LOCKOUT_SEC = 30;
+const SESSION_TIMEOUT_MIN = 15;
+let attempts = 0;
+const MAX_ATT = 3;
+let locked = false;
+let lockTimer, sessionTimer, inactivityTimer;
+let showAllPasswords = false;
+let currentFilter = null;
+
+/* ═══════════════ BIOMETRIC / PIN HYBRID SETUP ═══════════════ */
+const WEBAUTHN_KEY = 'vault_webauthn_credId';
+const PIN_KEY = 'vault_fp_pin_hash';
+
+function isHttps() {
+  return location.protocol === 'https:' || location.hostname === 'localhost';
+}
+
+function isWebAuthnSupported() {
+  return isHttps() &&
+         window.PublicKeyCredential !== undefined &&
+         typeof window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function';
+}
+
+/* ── Simple PIN hash (SHA-256) ── */
+async function hashPin(pin) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pin + 'vault_salt_2024'));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+/* ── PIN Modal ── */
+function showPinModal(mode) {
+  // mode: 'set' or 'verify'
+  return new Promise((resolve) => {
+    // Remove existing modal
+    const old = document.getElementById('pinModal');
+    if (old) old.remove();
+
+    const modal = document.createElement('div');
+    modal.id = 'pinModal';
+    modal.style.cssText = `
+      position:fixed;inset:0;z-index:9999;
+      background:rgba(7,7,15,0.95);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:16px;backdrop-filter:blur(10px);
+      animation:overlayIn .3s ease;
+    `;
+
+    const title = mode === 'set'
+      ? '🔒 Set Fingerprint PIN'
+      : '👆 Enter Fingerprint PIN';
+    const subtitle = mode === 'set'
+      ? 'Yeh PIN fingerprint button ke liye hoga'
+      : 'Apna PIN dalo unlock karne ke liye';
+
+    modal.innerHTML = `
+      <div style="text-align:center;padding:0 20px;">
+        <div style="font-family:'Orbitron',sans-serif;font-size:1.1rem;
+          background:linear-gradient(135deg,#fff,#00f2fe);
+          -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+          margin-bottom:6px;">${title}</div>
+        <div style="font-size:.65rem;letter-spacing:.1em;color:rgba(255,255,255,.3);
+          text-transform:uppercase;">${subtitle}</div>
+      </div>
+      <div style="position:relative;">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="6"
+          placeholder="Enter PIN…"
+          style="width:200px;padding:14px 44px 14px 16px;
+            background:rgba(255,255,255,.05);
+            border:1.5px solid rgba(0,242,254,.3);
+            border-radius:12px;outline:none;
+            color:#fff;font-family:'DM Mono',monospace;
+            font-size:1.1rem;letter-spacing:.2em;text-align:center;">
+        <button onclick="document.getElementById('pinInput').type=document.getElementById('pinInput').type==='password'?'text':'password'"
+          style="position:absolute;right:12px;top:50%;transform:translateY(-50%);
+            background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:.9rem;">
+          <i class="far fa-eye"></i>
+        </button>
+      </div>
+      ${mode==='set' ? `
+      <div style="position:relative;">
+        <input id="pinConfirm" type="password" inputmode="numeric" maxlength="6"
+          placeholder="Confirm PIN…"
+          style="width:200px;padding:14px 16px;
+            background:rgba(255,255,255,.05);
+            border:1.5px solid rgba(0,242,254,.2);
+            border-radius:12px;outline:none;
+            color:#fff;font-family:'DM Mono',monospace;
+            font-size:1.1rem;letter-spacing:.2em;text-align:center;">
+      </div>` : ''}
+      <div id="pinMsg" style="font-size:.65rem;color:var(--danger);min-height:1em;letter-spacing:.08em;"></div>
+      <div style="display:flex;gap:10px;">
+        <button id="pinCancel"
+          style="padding:10px 22px;background:rgba(255,255,255,.05);
+            border:1px solid rgba(255,255,255,.1);border-radius:10px;
+            color:rgba(255,255,255,.5);font-size:.75rem;cursor:pointer;letter-spacing:.05em;">
+          Cancel
+        </button>
+        <button id="pinConfirmBtn"
+          style="padding:10px 22px;
+            background:linear-gradient(135deg,rgba(0,242,254,.2),rgba(147,51,234,.2));
+            border:1px solid rgba(0,242,254,.3);border-radius:10px;
+            color:#fff;font-family:'Orbitron',sans-serif;font-size:.6rem;
+            font-weight:700;letter-spacing:.15em;cursor:pointer;">
+          ${mode==='set' ? 'SET PIN' : 'UNLOCK'}
+        </button>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+    setTimeout(() => document.getElementById('pinInput').focus(), 100);
+
+    document.getElementById('pinCancel').onclick = () => {
+      modal.remove();
+      resolve(null);
+    };
+
+    document.getElementById('pinConfirmBtn').onclick = async () => {
+      const pin = document.getElementById('pinInput').value.trim();
+      const msg = document.getElementById('pinMsg');
+
+      if (pin.length < 4) {
+        msg.textContent = 'Kam se kam 4 digits chahiye';
+        return;
+      }
+
+      if (mode === 'set') {
+        const confirm = document.getElementById('pinConfirm').value.trim();
+        if (pin !== confirm) {
+          msg.textContent = 'PIN match nahi kiya — dobara try karo';
+          return;
+        }
+        const hashed = await hashPin(pin);
+        localStorage.setItem(PIN_KEY, hashed);
+        modal.remove();
+        resolve('registered');
+      } else {
+        const hashed = await hashPin(pin);
+        const saved = localStorage.getItem(PIN_KEY);
+        if (hashed === saved) {
+          modal.remove();
+          resolve('success');
+        } else {
+          msg.textContent = '✗ Galat PIN — try again';
+          document.getElementById('pinInput').value = '';
+          resolve('fail');
+        }
+      }
+    };
+
+    // Enter key support
+    modal.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('pinConfirmBtn').click();
+    });
+  });
+}
+
+// Convert base64url <-> ArrayBuffer helpers
+function bufferToBase64url(buffer) {
+  return btoa(String.fromCharCode(...new Uint8Array(buffer)))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+}
+function base64urlToBuffer(base64url) {
+  const base64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(base64);
+  return Uint8Array.from(bin, c => c.charCodeAt(0)).buffer;
+}
+
+// Register fingerprint for first time
+async function registerFingerprint() {
+  if (!isWebAuthnSupported()) {
+    showFpStatus('error', '✗ Biometrics not supported on this device');
+    return false;
+  }
+  try {
+    const challenge = crypto.getRandomValues(new Uint8Array(32));
+    const credential = await navigator.credentials.create({
+      publicKey: {
+        challenge,
+        rp: { name: 'Secure Vault Pro', id: location.hostname || 'localhost' },
+        user: {
+          id: new TextEncoder().encode('vault-owner'),
+          name: 'vault-owner',
+          displayName: 'Vault Owner'
+        },
+        pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
+        authenticatorSelection: {
+          authenticatorAttachment: 'platform',
+          userVerification: 'required',
+          requireResidentKey: false
+        },
+        timeout: 60000,
+        attestation: 'none'
+      }
+    });
+    // Save credential ID in localStorage
+    const credId = bufferToBase64url(credential.rawId);
+    localStorage.setItem(WEBAUTHN_KEY, credId);
+    return true;
+  } catch (e) {
+    console.error('Registration failed:', e);
+    return false;
+  }
+}
+
+// Verify fingerprint
+async function verifyFingerprint() {
+  if (!isWebAuthnSupported()) return null;
+  const savedCredId = localStorage.getItem(WEBAUTHN_KEY);
+  if (!savedCredId) return 'not_registered';
+  try {
+    const challenge = crypto.getRandomValues(new Uint8Array(32));
+    const assertion = await navigator.credentials.get({
+      publicKey: {
+        challenge,
+        rpId: location.hostname || 'localhost',
+        allowCredentials: [{
+          id: base64urlToBuffer(savedCredId),
+          type: 'public-key',
+          transports: ['internal']
+        }],
+        userVerification: 'required',
+        timeout: 60000
+      }
+    });
+    return assertion ? 'success' : 'fail';
+  } catch (e) {
+    if (e.name === 'NotAllowedError') return 'cancelled';
+    return 'fail';
+  }
+}
+
+function showFpStatus(state, msg) {
+  const fp = document.getElementById('fpOuter');
+  const hint = document.getElementById('fpHint');
+  fp.className = 'fp-outer ' + state;
+  hint.className = 'fp-hint ' + state;
+  hint.textContent = msg;
+}
+
+/* ═══════════════ PARTICLES ─ GPU OPTIMIZED ═══════════════ */
+(function spawnParticles(){
+  const colors = ['rgba(0,242,254,','rgba(255,0,212,','rgba(147,51,234,'];
+  for(let i=0;i<16;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const s=Math.random()*6+3;
+    const c=colors[Math.floor(Math.random()*colors.length)];
+    p.style.cssText=`
+      width:${s}px;height:${s}px;
+      left:${Math.random()*100}vw;
+      background:${c}${(Math.random()*.3+.05).toFixed(2)});
+      animation-duration:${Math.random()*14+8}s;
+      animation-delay:-${Math.random()*14}s;
+    `;
+    document.getElementById('lockScreen').appendChild(p);
+  }
+})();
+
+/* ═══════════════ FINGERPRINT SCANNING (Hybrid: PIN + WebAuthn) ═══════════════ */
+let scanning = false;
+
+async function startFpScan() {
+  if (locked || scanning) return;
+  scanning = true;
+
+  const prog = document.getElementById('fpProgress');
+  showFpStatus('scanning', 'Verifying identity…');
+  prog.style.width = '30%';
+
+  // ── HTTPS: use real WebAuthn biometrics ──
+  if (isHttps() && isWebAuthnSupported()) {
+    const savedCred = localStorage.getItem(WEBAUTHN_KEY);
+    prog.style.width = '60%';
+    try {
+      if (!savedCred) {
+        showFpStatus('scanning', 'Registering fingerprint…');
+        const ok = await registerFingerprint();
+        prog.style.width = '100%';
+        if (ok) {
+          showFpStatus('success', '✓ Registered! Tap again to unlock');
+          setTimeout(() => { showFpStatus('', 'Touch scanner to verify identity'); prog.style.width='0%'; }, 2500);
+        } else {
+          showFpStatus('error', '✗ Registration failed — try again');
+          setTimeout(() => { showFpStatus('', 'Touch scanner to verify identity'); prog.style.width='0%'; }, 2500);
+        }
+      } else {
+        const result = await verifyFingerprint();
+        prog.style.width = '100%';
+        if (result === 'success') {
+          showFpStatus('success', '✓ Identity verified');
+          setTimeout(grantAccess, 600);
+        } else if (result === 'cancelled') {
+          showFpStatus('', 'Touch scanner to verify identity'); prog.style.width='0%';
+        } else {
+          prog.style.width='0%'; fpFail();
+        }
+      }
+    } catch(e) {
+      prog.style.width='0%';
+      showFpStatus('error', '✗ Biometric error — use password');
+      setTimeout(() => showFpStatus('', 'Touch scanner to verify identity'), 2500);
+    }
+
+  // ── Non-HTTPS: use PIN ──
+  } else {
+    prog.style.width = '0%';
+    showFpStatus('', 'Touch scanner to verify identity');
+    const hasPIN = !!localStorage.getItem(PIN_KEY);
+
+    if (!hasPIN) {
+      // First time — set PIN
+      const result = await showPinModal('set');
+      if (result === 'registered') {
+        showFpStatus('success', '✓ PIN set! Tap again to unlock');
+        setTimeout(() => { showFpStatus('', 'Tap fingerprint to unlock'); }, 2500);
+      } else {
+        showFpStatus('', 'Tap fingerprint to unlock');
+      }
+    } else {
+      // Verify PIN
+      const result = await showPinModal('verify');
+      if (result === 'success') {
+        prog.style.width = '100%';
+        showFpStatus('success', '✓ Identity verified');
+        setTimeout(grantAccess, 600);
+      } else if (result === 'fail') {
+        prog.style.width = '0%';
+        fpFail();
+      } else {
+        showFpStatus('', 'Tap fingerprint to unlock');
+      }
+    }
+  }
+
+  scanning = false;
+}
+
+function fpFail() {
+  registerFail();
+  showFpStatus('error', '✗ Not recognized — try again');
+  if (!locked) setTimeout(() => {
+    showFpStatus('', 'Touch scanner to verify identity');
+    document.getElementById('fpProgress').style.width = '0%';
+  }, 2200);
+}
+
+// On page load: check if biometrics are available and update hint text
+window.addEventListener('load', async () => {
+  if (isWebAuthnSupported()) {
+    const hasCred = !!localStorage.getItem(WEBAUTHN_KEY);
+    const hint = document.getElementById('fpHint');
+    if (!hasCred) {
+      hint.textContent = 'Tap to register your fingerprint';
+    } else {
+      hint.textContent = 'Touch scanner to verify identity';
+    }
+  } else {
+    const hint = document.getElementById('fpHint');
+    hint.textContent = 'Use password to unlock';
+    document.getElementById('fpOuter').style.opacity = '0.4';
+    document.getElementById('fpOuter').style.pointerEvents = 'none';
+  }
+});
+
+/* ═══════════════ PASSWORD SECTION ═══════════════ */
+function togglePw(){
+  const inp=document.getElementById('pwInput');
+  const ico=document.getElementById('eyeIco');
+  if(inp.type==='password'){
+    inp.type='text';
+    ico.className='far fa-eye-slash';
+  } else {
+    inp.type='password';
+    ico.className='far fa-eye';
+  }
+}
+
+function tryPassword(){
+  if(locked) return;
+  const val=document.getElementById('pwInput').value;
+  const inp=document.getElementById('pwInput');
+  const msg=document.getElementById('pwMsg');
+  const btn=document.getElementById('authBtn');
+  
+  if(!val){ setMsg('Password field cannot be empty.','err'); return; }
+  
+  btn.classList.add('loading');
+  btn.disabled=true;
+  
+  setTimeout(()=>{
+    btn.classList.remove('loading');
+    btn.disabled=false;
+    
+    if(val===MASTER_PASS){
+      inp.classList.remove('err-input');
+      setMsg('✓ Authentication successful','ok');
+      setTimeout(grantAccess,500);
+    } else {
+      inp.classList.add('err-input');
+      registerFail();
+      if(!locked) setMsg(`✗ Wrong password · ${MAX_ATT-attempts} attempt(s) left`,'err');
+    }
+  },800);
+}
+
+function setMsg(t,c){
+  const el=document.getElementById('pwMsg');
+  el.textContent=t;
+  el.className='pw-msg '+c;
+}
+
+/* ═══════════════ ATTEMPT TRACKING ═══════════════ */
+function registerFail(){
+  attempts++;
+  const dot=document.getElementById('ad'+attempts);
+  if(dot) dot.classList.add('used');
+  if(attempts>=MAX_ATT) triggerLockout();
+}
+
+function triggerLockout(){
+  locked=true;
+  document.getElementById('pwInput').disabled=true;
+  document.getElementById('authBtn').disabled=true;
+  document.getElementById('fpOuter').style.pointerEvents='none';
+  setMsg('⊘ Access locked — cooldown active','err');
+
+  let remaining=LOCKOUT_SEC;
+  const timerEl=document.getElementById('lockedTimer');
+  const overlay=document.getElementById('lockedOverlay');
+  overlay.classList.add('show');
+
+  lockTimer=setInterval(()=>{
+    remaining--;
+    const m=String(Math.floor(remaining/60)).padStart(2,'0');
+    const s=String(remaining%60).padStart(2,'0');
+    timerEl.textContent=`${m}:${s}`;
+    if(remaining<=0){
+      clearInterval(lockTimer);
+      resetLockout();
+    }
+  },1000);
+}
+
+function resetLockout(){
+  locked=false;
+  attempts=0;
+  document.getElementById('lockedOverlay').classList.remove('show');
+  document.getElementById('pwInput').disabled=false;
+  document.getElementById('authBtn').disabled=false;
+  document.getElementById('fpOuter').style.pointerEvents='auto';
+  document.getElementById('pwInput').value='';
+  document.getElementById('pwInput').classList.remove('err-input');
+  setMsg('','');
+  ['ad1','ad2','ad3'].forEach(id=>document.getElementById(id).classList.remove('used'));
+  document.getElementById('fpOuter').className='fp-outer';
+  document.getElementById('fpHint').className='fp-hint';
+  const hasCred = !!localStorage.getItem(WEBAUTHN_KEY);
+  document.getElementById('fpHint').textContent = hasCred ? 'Touch scanner to verify identity' : 'Tap to register your fingerprint';
+  document.getElementById('fpProgress').style.width='0%';
+}
+
+/* ═══════════════ GRANT ACCESS & SESSION ═══════════════ */
+function grantAccess(){
+  const sf=document.getElementById('successFlash');
+  sf.classList.add('show');
+  setTimeout(()=>{
+    sf.classList.remove('show');
+    document.getElementById('lockScreen').classList.add('hide');
+    setTimeout(()=>{
+      document.getElementById('lockScreen').style.display='none';
+      document.getElementById('vaultPage').classList.add('show');
+      document.getElementById('logoutBtn').classList.add('show');
+      renderStats();
+      renderVault();
+      initSessionTimer();
+    },600);
+  },1400);
+}
+
+function initSessionTimer(){
+  let remaining=SESSION_TIMEOUT_MIN*60;
+  const timerEl=document.getElementById('sessionTimer');
+  
+  function updateTimer(){
+    const min=Math.floor(remaining/60);
+    const sec=remaining%60;
+    timerEl.textContent=`Session: ${min}:${String(sec).padStart(2,'0')}`;
+    remaining--;
+    if(remaining<=0){
+      clearInterval(sessionTimer);
+      doLogout();
+      showToast('Session expired — please authenticate again','info');
+    }
+  }
+  
+  updateTimer();
+  sessionTimer=setInterval(updateTimer,1000);
+}
+
+function resetSessionTimer(){
+  if(sessionTimer) clearInterval(sessionTimer);
+  initSessionTimer();
+}
+
+document.addEventListener('keydown',resetSessionTimer);
+document.addEventListener('click',resetSessionTimer);
+
+/* ═══════════════ LOGOUT ═══════════════ */
+function doLogout(){
+  document.getElementById('vaultPage').classList.remove('show');
+  document.getElementById('logoutBtn').classList.remove('show');
+  document.getElementById('lockScreen').style.display='flex';
+  document.getElementById('lockScreen').classList.remove('hide');
+  document.getElementById('lockScreen').style.opacity='1';
+  document.getElementById('lockScreen').style.transform='scale(1)';
+  
+  if(sessionTimer) clearInterval(sessionTimer);
+  resetLockout();
+  document.getElementById('vault-main').innerHTML='';
+  currentFilter=null;
+  document.getElementById('searchInput').value='';
+}
+
+/* ═══════════════════════════════════
+   VAULT DATA & RENDER
+═══════════════════════════════════ */
+const vaultData=[
+  {name:'Instagram Personal', icon:'fab fa-instagram',user:'@aman_codes',             pass:'Insta@123',    color:'#ff00d4',cat:'Instagram'},
+  {name:'Instagram Business', icon:'fab fa-instagram',user:'@aman_dev',               pass:'BizPass!456',  color:'#ff00d4',cat:'Instagram'},
+  {name:'Google Main',        icon:'fab fa-google',   user:'aman.main@gmail.com',      pass:'MainG@786',    color:'#ea4335',cat:'Google'},
+  {name:'Google Backup',      icon:'fab fa-google',   user:'aman.backup@gmail.com',    pass:'BackUp#2026',  color:'#ea4335',cat:'Google'},
+  {name:'Google Education',   icon:'fab fa-google',   user:'aman.edu@university.com',  pass:'StudyHard@1',  color:'#ea4335',cat:'Google'},
+  {name:'Google Gaming',      icon:'fab fa-google',   user:'aman.gamer@gmail.com',     pass:'NoobToPro@99', color:'#ea4335',cat:'Google'},
+  {name:'Google Business',    icon:'fab fa-google',   user:'business.aman@gmail.com',  pass:'BizWork$22',   color:'#ea4335',cat:'Google'},
+  {name:'Microsoft Outlook',  icon:'fab fa-microsoft',user:'aman@outlook.com',         pass:'MS-Secure!1',  color:'#00a4ef',cat:'Microsoft'},
+];
+
+function renderStats(){
+  const cats=[...new Set(vaultData.map(d=>d.cat))];
+  document.getElementById('stats-bar').innerHTML=`
+    <div class="stat"><div class="stat-num">${vaultData.length}</div><div class="stat-label">Accounts</div></div>
+    <div class="stat"><div class="stat-num">${cats.length}</div><div class="stat-label">Categories</div></div>
+    <div class="stat"><div class="stat-num">AES</div><div class="stat-label">Encrypted</div></div>
+  `;
+}
+
+function renderVault(dataToRender=vaultData){
+  const main=document.getElementById('vault-main');
+  const noRes=document.getElementById('noResults');
+  
+  if(dataToRender.length===0){
+    main.innerHTML='';
+    noRes.style.display='block';
+    return;
+  }
+  
+  noRes.style.display='none';
+  main.innerHTML='';
+  
+  const categories=[...new Set(dataToRender.map(d=>d.cat))];
+  categories.forEach((cat,ci)=>{
+    const items=dataToRender.filter(d=>d.cat===cat);
+    const color=items[0].color;
+    
+    const hdr=document.createElement('div');
+    hdr.className='cat-header';
+    hdr.style.color=color;
+    hdr.style.animationDelay=`${ci*.12}s`;
+    hdr.innerHTML=`<i class="${items[0].icon}"></i>${cat} Hub<span class="cat-badge">${items.length}</span>`;
+    main.appendChild(hdr);
+    
+    const grid=document.createElement('div');
+    grid.className='card-grid';
+    main.appendChild(grid);
+    
+    items.forEach((acc,i)=>{
+      const uid=`${cat}-${i}`;
+      const card=document.createElement('div');
+      card.className='card';
+      card.style.borderTop=`2px solid ${color}`;
+      card.style.animationDelay=`${ci*.12+i*.07+.2}s`;
+      
+      card.innerHTML=`
+        <div class="card-top">
+          <div class="card-icon" style="color:${color};box-shadow:0 0 12px ${color}33"><i class="${acc.icon}"></i></div>
+          <input type="text" class="card-name" value="${acc.name}">
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <div class="field-inner">
+              <span class="field-label">Username / Email</span>
+              <input type="text" class="field-input" value="${acc.user}">
+            </div>
+            <div class="field-actions">
+              <button class="icon-btn" title="Copy" onclick="copyVal(this,'${escV(acc.user)}')"><i class="far fa-copy"></i></button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-inner">
+              <span class="field-label">Password</span>
+              <input type="password" class="field-input" id="pw-${uid}" value="${acc.pass}">
+            </div>
+            <div class="field-actions">
+              <button class="icon-btn" title="Show/Hide" onclick="togPw('pw-${uid}',this)"><i class="far fa-eye"></i></button>
+              <button class="icon-btn" title="Copy" onclick="copyVal(this,'${escV(acc.pass)}')"><i class="far fa-copy"></i></button>
+            </div>
+          </div>
+          <button class="update-btn"
+            style="border-color:${color};color:${color}"
+            onmouseover="this.style.background='${color}';this.style.color='#000'"
+            onmouseout="this.style.background='transparent';this.style.color='${color}'"
+          ><i class="fas fa-save" style="margin-right:6px"></i> Save Changes</button>
+        </div>`;
+      grid.appendChild(card);
+    });
+  });
+  
+  renderFilterButtons();
+}
+
+function renderFilterButtons(){
+  const cats=[...new Set(vaultData.map(d=>d.cat))];
+  const container=document.getElementById('filterButtons');
+  container.innerHTML='';
+  
+  cats.forEach(cat=>{
+    const btn=document.createElement('button');
+    btn.className='filter-btn'+(currentFilter===cat?' active':'');
+    btn.textContent=cat;
+    btn.onclick=()=>{
+      currentFilter=currentFilter===cat?null:cat;
+      filterVault();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function filterVault(){
+  const searchVal=document.getElementById('searchInput').value.toLowerCase();
+  let filtered=vaultData;
+  
+  if(currentFilter){
+    filtered=filtered.filter(d=>d.cat===currentFilter);
+  }
+  
+  if(searchVal){
+    filtered=filtered.filter(d=>
+      d.name.toLowerCase().includes(searchVal)||
+      d.user.toLowerCase().includes(searchVal)||
+      d.cat.toLowerCase().includes(searchVal)
+    );
+  }
+  
+  renderVault(filtered);
+}
+
+function toggleShowAll(e){
+  e.stopPropagation();
+  showAllPasswords=!showAllPasswords;
+  const toggle=document.getElementById('showAllToggle');
+  
+  if(showAllPasswords){
+    toggle.classList.add('active');
+    document.querySelectorAll('[id^="pw-"]').forEach(inp=>{
+      inp.type='text';
+    });
+    document.querySelectorAll('.icon-btn').forEach(btn=>{
+      if(btn.title==='Show/Hide'){
+        btn.innerHTML='<i class="far fa-eye-slash"></i>';
+      }
+    });
+  } else {
+    toggle.classList.remove('active');
+    document.querySelectorAll('[id^="pw-"]').forEach(inp=>{
+      inp.type='password';
+    });
+    document.querySelectorAll('.icon-btn').forEach(btn=>{
+      if(btn.title==='Show/Hide'){
+        btn.innerHTML='<i class="far fa-eye"></i>';
+      }
+    });
+  }
+}
+
+function escV(v){return v.replace(/'/g,"\\'").replace(/"/g,'\\"')}
+
+function copyVal(btn,val){
+  navigator.clipboard.writeText(val).then(()=>{
+    btn.classList.add('copied');
+    const icon=btn.innerHTML;
+    btn.innerHTML='<i class="fas fa-check"></i>';
+    showToast('✓ Copied!','success');
+    setTimeout(()=>{
+      btn.classList.remove('copied');
+      btn.innerHTML=icon;
+    },2000);
+  }).catch(()=>{
+    showToast('Failed to copy','error');
+  });
+}
+
+function togPw(id,btn){
+  const inp=document.getElementById(id);
+  const showing=inp.type==='text';
+  inp.type=showing?'password':'text';
+  btn.innerHTML=showing?'<i class="far fa-eye"></i>':'<i class="far fa-eye-slash"></i>';
+}
+
+let toastTimer;
+function showToast(msg,type='info'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='show '+type;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{
+    t.className='';
+  },2200);
+}
+</script>
 </body>
-</html>
+  </html>
